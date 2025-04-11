@@ -8,6 +8,13 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Save } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { PostgrestResponse } from "@supabase/supabase-js";
+
+// Define a type for settings data
+type SettingsData = {
+  name: string;
+  value: string;
+}
 
 const SettingsPage = () => {
   const [smtpSettings, setSmtpSettings] = useState({
@@ -25,13 +32,13 @@ const SettingsPage = () => {
   useEffect(() => {
     const fetchSettings = async () => {
       try {
-        // Use any type to bypass TypeScript's type checking
-        const { data, error } = await (supabase.from("settings").select("*") as any);
+        // Cast the query to bypass TypeScript's type checking
+        const { data, error } = await (supabase.from("settings").select("*") as unknown as PostgrestResponse<SettingsData[]>);
 
         if (error) throw error;
 
         if (data) {
-          const settingsObj = data.reduce((acc: any, item: any) => {
+          const settingsObj = data.reduce((acc: any, item: SettingsData) => {
             acc[item.name] = item.value;
             return acc;
           }, {});
@@ -74,9 +81,11 @@ const SettingsPage = () => {
       const updatePromises = Object.entries(smtpSettings).map(([name, value]) => {
         return (
           supabase
-            .from("settings") as any
-            ).update({ value, updated_at: new Date().toISOString() })
-            .eq("name", name);
+            .from("settings") as unknown as {
+              update: (data: any) => { eq: (column: string, value: string) => Promise<any> }
+            }
+          ).update({ value, updated_at: new Date().toISOString() })
+           .eq("name", name);
       });
 
       const results = await Promise.all(updatePromises);

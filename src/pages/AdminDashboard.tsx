@@ -4,6 +4,10 @@ import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, Package, Briefcase, MessageSquare, Users, Mail } from "lucide-react";
+import { PostgrestSingleResponse } from "@supabase/supabase-js";
+
+// Define a generic type for Supabase count queries
+type CountQueryResult = PostgrestSingleResponse<{ count: number }>;
 
 const AdminDashboard = () => {
   const [counts, setCounts] = useState({
@@ -19,7 +23,8 @@ const AdminDashboard = () => {
   useEffect(() => {
     const fetchCounts = async () => {
       try {
-        // Use the any type to bypass TypeScript's type checking for now
+        // Cast the queries to any to bypass TypeScript type checking
+        // This is necessary because the Database type definitions don't include our tables yet
         const [
           blogsResult,
           productsResult,
@@ -28,12 +33,12 @@ const AdminDashboard = () => {
           clientsResult,
           contactsResult,
         ] = await Promise.all([
-          supabase.from('blogs').select('*', { count: 'exact', head: true }) as any,
-          supabase.from('products').select('*', { count: 'exact', head: true }) as any,
-          supabase.from('demo_works').select('*', { count: 'exact', head: true }) as any,
-          supabase.from('testimonials').select('*', { count: 'exact', head: true }) as any,
-          supabase.from('clients').select('*', { count: 'exact', head: true }) as any,
-          supabase.from('contact_submissions').select('*', { count: 'exact', head: true }) as any,
+          supabase.from('blogs').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
+          supabase.from('products').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
+          supabase.from('demo_works').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
+          supabase.from('testimonials').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
+          supabase.from('clients').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
+          supabase.from('contact_submissions').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
         ]);
 
         setCounts({
