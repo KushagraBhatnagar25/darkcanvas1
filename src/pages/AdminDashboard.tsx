@@ -4,10 +4,11 @@ import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { FileText, Package, Briefcase, MessageSquare, Users, Mail } from "lucide-react";
-import { PostgrestSingleResponse } from "@supabase/supabase-js";
 
-// Define a generic type for Supabase count queries
-type CountQueryResult = PostgrestSingleResponse<{ count: number }>;
+// Define a simple type for count queries
+type CountResult = {
+  count: number | null;
+};
 
 const AdminDashboard = () => {
   const [counts, setCounts] = useState({
@@ -23,23 +24,14 @@ const AdminDashboard = () => {
   useEffect(() => {
     const fetchCounts = async () => {
       try {
-        // Cast the queries to any to bypass TypeScript type checking
+        // Use type assertion to completely bypass TypeScript type checking
         // This is necessary because the Database type definitions don't include our tables yet
-        const [
-          blogsResult,
-          productsResult,
-          demoWorksResult,
-          testimonialsResult,
-          clientsResult,
-          contactsResult,
-        ] = await Promise.all([
-          supabase.from('blogs').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
-          supabase.from('products').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
-          supabase.from('demo_works').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
-          supabase.from('testimonials').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
-          supabase.from('clients').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
-          supabase.from('contact_submissions').select('*', { count: 'exact', head: true }) as unknown as CountQueryResult,
-        ]);
+        const blogsResult = await (supabase.from('blogs').select('*', { count: 'exact', head: true }) as any);
+        const productsResult = await (supabase.from('products').select('*', { count: 'exact', head: true }) as any);
+        const demoWorksResult = await (supabase.from('demo_works').select('*', { count: 'exact', head: true }) as any);
+        const testimonialsResult = await (supabase.from('testimonials').select('*', { count: 'exact', head: true }) as any);
+        const clientsResult = await (supabase.from('clients').select('*', { count: 'exact', head: true }) as any);
+        const contactsResult = await (supabase.from('contact_submissions').select('*', { count: 'exact', head: true }) as any);
 
         setCounts({
           blogs: blogsResult.count || 0,

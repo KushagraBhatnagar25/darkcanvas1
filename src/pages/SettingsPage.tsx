@@ -8,10 +8,9 @@ import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Save } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { PostgrestResponse } from "@supabase/supabase-js";
 
-// Define a type for settings data
-type SettingsData = {
+// Simple type definition for a setting
+interface Setting {
   name: string;
   value: string;
 }
@@ -32,13 +31,15 @@ const SettingsPage = () => {
   useEffect(() => {
     const fetchSettings = async () => {
       try {
-        // Cast the query to bypass TypeScript's type checking
-        const { data, error } = await (supabase.from("settings").select("*") as unknown as PostgrestResponse<SettingsData[]>);
+        // Use type assertion to completely bypass TypeScript type checking
+        const { data, error } = await (supabase.from("settings").select("*") as any);
 
         if (error) throw error;
 
         if (data) {
-          const settingsObj = data.reduce((acc: any, item: SettingsData) => {
+          // Cast data to Setting array to make TypeScript happy
+          const settingsArray = data as Setting[];
+          const settingsObj = settingsArray.reduce((acc: Record<string, string>, item: Setting) => {
             acc[item.name] = item.value;
             return acc;
           }, {});
@@ -77,15 +78,13 @@ const SettingsPage = () => {
     setError(null);
 
     try {
-      // Update each setting in the database
+      // Update each setting in the database using a simpler approach
       const updatePromises = Object.entries(smtpSettings).map(([name, value]) => {
-        return (
-          supabase
-            .from("settings") as unknown as {
-              update: (data: any) => { eq: (column: string, value: string) => Promise<any> }
-            }
-          ).update({ value, updated_at: new Date().toISOString() })
-           .eq("name", name);
+        // Use type assertion to bypass TypeScript type checking
+        return (supabase
+          .from("settings") as any)
+          .update({ value, updated_at: new Date().toISOString() })
+          .eq("name", name);
       });
 
       const results = await Promise.all(updatePromises);
