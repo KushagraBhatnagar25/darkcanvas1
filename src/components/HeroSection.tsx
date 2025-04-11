@@ -1,9 +1,15 @@
-
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MousePointerClick, ArrowRight, ChevronRight } from "lucide-react";
+import { MousePointerClick, ArrowRight, ChevronRight, Store, ShoppingBag, Hospital, Home } from "lucide-react";
 
 const HeroSection = () => {
+  const industries = [
+    { name: "Retail", icon: Store },
+    { name: "E-commerce", icon: ShoppingBag },
+    { name: "Healthcare", icon: Hospital },
+    { name: "Real Estate", icon: Home }
+  ];
+
   return (
     <section className="pt-32 pb-20 md:pt-40 md:pb-28 px-6 md:px-12 overflow-hidden relative">
       {/* Background elements */}
@@ -38,12 +44,23 @@ const HeroSection = () => {
             </Button>
           </div>
           
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 w-full">
-            {['Retail', 'E-commerce', 'Healthcare', 'Real Estate'].map((industry, index) => (
-              <div key={index} className="p-4 glass-card rounded-lg">
-                <p className="text-olive font-medium">{industry}</p>
-              </div>
-            ))}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 w-full">
+            {industries.map((industry, index) => {
+              const Icon = industry.icon;
+              return (
+                <div 
+                  key={index} 
+                  className="p-4 glass-card rounded-lg border border-olive/10 hover:border-olive/30 transition-all group"
+                >
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="p-3 rounded-full bg-olive/10 group-hover:bg-olive/20 transition-colors">
+                      <Icon className="h-5 w-5 text-olive" />
+                    </div>
+                    <p className="text-olive font-medium">{industry.name}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>

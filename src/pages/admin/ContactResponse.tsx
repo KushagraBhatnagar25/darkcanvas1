@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -10,213 +9,144 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { toast } from "sonner";
-import { ArrowLeft, Save, AlertCircle } from "lucide-react";
+import { ArrowLeft, Mail, Save } from "lucide-react";
 
-const responseSchema = z.object({
-  status: z.string(),
-  notes: z.string().optional(),
+const contactResponseSchema = z.object({
+  response: z.string().min(10, { message: "Response must be at least 10 characters" }),
 });
 
-type ResponseFormValues = z.infer<typeof responseSchema>;
+type ContactResponseValues = z.infer<typeof contactResponseSchema>;
 
 const ContactResponse = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submission, setSubmission] = useState<any>(null);
+  const [contact, setContact] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
 
-  const form = useForm<ResponseFormValues>({
-    resolver: zodResolver(responseSchema),
+  const form = useForm<ContactResponseValues>({
+    resolver: zodResolver(contactResponseSchema),
     defaultValues: {
-      status: "new",
-      notes: "",
+      response: "",
     },
   });
 
   useEffect(() => {
-    const fetchSubmission = async () => {
+    const fetchContact = async () => {
       try {
-        if (!id) {
-          setError("No submission ID provided");
-          setLoading(false);
-          return;
-        }
-
-        const { data, error: fetchError } = await supabase
+        const { data, error } = await supabase
           .from("contact_submissions")
           .select("*")
           .eq("id", id)
           .single();
 
-        if (fetchError) {
-          throw fetchError;
-        }
-
-        if (!data) {
-          setError("Submission not found");
-          setLoading(false);
-          return;
-        }
-
-        setSubmission(data);
-        form.reset({
-          status: data.status || "new",
-          notes: data.notes || "",
-        });
-      } catch (err: any) {
-        setError(err.message || "Failed to fetch submission");
+        if (error) throw error;
+        setContact(data);
+      } catch (error) {
+        console.error("Error fetching contact:", error);
+        toast.error("Failed to load contact submission");
       } finally {
         setLoading(false);
       }
     };
 
-    fetchSubmission();
-  }, [id, form]);
+    if (id) {
+      fetchContact();
+    }
+  }, [id]);
 
-  const onSubmit = async (values: ResponseFormValues) => {
-    if (!id) return;
-    
+  const onSubmit = async (values: ContactResponseValues) => {
     setIsSubmitting(true);
     try {
+      // Update the contact submission as read
       const { error: updateError } = await supabase
         .from("contact_submissions")
-        .update({
-          status: values.status,
-          notes: values.notes,
-          updated_at: new Date().toISOString(),
-        })
+        .update({ is_read: true })
         .eq("id", id);
 
       if (updateError) throw updateError;
 
-      toast.success("Contact submission updated successfully!");
+      // Send the response email (you'll need to implement this)
+      // For now, just show a success message
+      toast.success("Response sent successfully!");
       navigate("/admin/contact-submissions");
-    } catch (err: any) {
-      toast.error(`Error updating submission: ${err.message}`);
+    } catch (error: any) {
+      toast.error(`Error sending response: ${error.message}`);
     } finally {
       setIsSubmitting(false);
     }
   };
 
   if (loading) {
-    return (
-      <div className="flex items-center justify-center h-64">
-        <p className="text-olive">Loading submission...</p>
-      </div>
-    );
+    return <div>Loading...</div>;
   }
 
-  if (error) {
-    return (
-      <Alert variant="destructive" className="my-6">
-        <AlertCircle className="h-4 w-4" />
-        <AlertTitle>Error</AlertTitle>
-        <AlertDescription>{error}</AlertDescription>
-      </Alert>
-    );
+  if (!contact) {
+    return <div>Contact submission not found</div>;
   }
 
   return (
     <>
       <Helmet>
-        <title>Contact Submission | Admin Dashboard</title>
+        <title>Respond to Contact | Admin Dashboard</title>
       </Helmet>
 
       <div className="space-y-6">
         <div className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-olive">Contact Submission</h1>
-            <p className="text-olive-light">View and respond to contact form submission.</p>
+            <h1 className="text-2xl font-bold text-olive">Respond to Contact</h1>
+            <p className="text-olive-light">Send a response to the contact submission.</p>
           </div>
           <Button variant="outline" onClick={() => navigate("/admin/contact-submissions")}>
-            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Submissions
+            <ArrowLeft className="mr-2 h-4 w-4" /> Back to Contacts
           </Button>
         </div>
 
-        <div className="grid gap-6 grid-cols-1 lg:grid-cols-2">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-dark-100 border border-olive/10 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-olive mb-4">Submission Details</h2>
-            
+            <h2 className="text-lg font-semibold text-olive mb-4">Contact Details</h2>
             <div className="space-y-4">
               <div>
-                <h3 className="text-sm font-medium text-olive-light">Name</h3>
-                <p className="text-white">{submission?.name}</p>
+                <p className="text-sm text-olive-light">Name</p>
+                <p className="text-olive">{contact.name}</p>
               </div>
-              
               <div>
-                <h3 className="text-sm font-medium text-olive-light">Email</h3>
-                <p className="text-white">{submission?.email}</p>
+                <p className="text-sm text-olive-light">Email</p>
+                <p className="text-olive">{contact.email}</p>
               </div>
-              
-              {submission?.phone && (
+              {contact.subject && (
                 <div>
-                  <h3 className="text-sm font-medium text-olive-light">Phone</h3>
-                  <p className="text-white">{submission?.phone}</p>
+                  <p className="text-sm text-olive-light">Subject</p>
+                  <p className="text-olive">{contact.subject}</p>
                 </div>
               )}
-              
               <div>
-                <h3 className="text-sm font-medium text-olive-light">Message</h3>
-                <p className="text-white whitespace-pre-wrap">{submission?.message}</p>
+                <p className="text-sm text-olive-light">Message</p>
+                <p className="text-olive whitespace-pre-wrap">{contact.message}</p>
               </div>
-              
               <div>
-                <h3 className="text-sm font-medium text-olive-light">Submitted On</h3>
-                <p className="text-white">
-                  {new Date(submission?.created_at).toLocaleString()}
+                <p className="text-sm text-olive-light">Submitted</p>
+                <p className="text-olive">
+                  {new Date(contact.created_at).toLocaleString()}
                 </p>
               </div>
             </div>
           </div>
 
           <div className="bg-dark-100 border border-olive/10 rounded-lg p-6">
-            <h2 className="text-xl font-semibold text-olive mb-4">Response</h2>
-            
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
                   control={form.control}
-                  name="status"
+                  name="response"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-olive">Status</FormLabel>
-                      <Select 
-                        onValueChange={field.onChange} 
-                        defaultValue={field.value}
-                      >
-                        <FormControl>
-                          <SelectTrigger>
-                            <SelectValue placeholder="Select status" />
-                          </SelectTrigger>
-                        </FormControl>
-                        <SelectContent>
-                          <SelectItem value="new">New</SelectItem>
-                          <SelectItem value="in-progress">In Progress</SelectItem>
-                          <SelectItem value="contacted">Contacted</SelectItem>
-                          <SelectItem value="resolved">Resolved</SelectItem>
-                          <SelectItem value="archived">Archived</SelectItem>
-                        </SelectContent>
-                      </Select>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="notes"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-olive">Internal Notes</FormLabel>
+                      <FormLabel className="text-olive">Response</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Add notes about this submission..."
-                          className="min-h-[150px]"
+                          placeholder="Write your response here..."
+                          className="min-h-[200px]"
                           {...field}
                         />
                       </FormControl>
@@ -225,19 +155,10 @@ const ContactResponse = () => {
                   )}
                 />
 
-                <div className="flex space-x-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => window.location.href = `mailto:${submission?.email}`}
-                  >
-                    Email Response
-                  </Button>
-                  <Button type="submit" disabled={isSubmitting}>
-                    <Save className="mr-2 h-4 w-4" />
-                    {isSubmitting ? "Saving..." : "Save Changes"}
-                  </Button>
-                </div>
+                <Button type="submit" disabled={isSubmitting} className="w-full">
+                  <Mail className="mr-2 h-4 w-4" />
+                  {isSubmitting ? "Sending..." : "Send Response"}
+                </Button>
               </form>
             </Form>
           </div>

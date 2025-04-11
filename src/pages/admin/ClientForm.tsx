@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -8,18 +7,15 @@ import * as z from "zod";
 import { supabase } from "@/integrations/supabase/client";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { ArrowLeft, Save } from "lucide-react";
 
 const clientSchema = z.object({
-  name: z.string().min(2, { message: "Client name must be at least 2 characters" }),
+  name: z.string().min(2, { message: "Name must be at least 2 characters" }),
   logo_url: z.string().optional(),
-  website: z.string().optional(),
-  description: z.string().optional(),
-  active: z.boolean().default(true),
+  website_url: z.string().url().optional().or(z.literal("")),
+  display_order: z.number().default(0),
 });
 
 type ClientFormValues = z.infer<typeof clientSchema>;
@@ -33,9 +29,8 @@ const ClientForm = () => {
     defaultValues: {
       name: "",
       logo_url: "",
-      website: "",
-      description: "",
-      active: true,
+      website_url: "",
+      display_order: 0,
     },
   });
 
@@ -46,9 +41,8 @@ const ClientForm = () => {
         {
           name: values.name,
           logo_url: values.logo_url || null,
-          website: values.website || null,
-          description: values.description || null,
-          active: values.active,
+          website_url: values.website_url || null,
+          display_order: values.display_order,
         },
       ]);
 
@@ -73,7 +67,7 @@ const ClientForm = () => {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-olive">Add New Client</h1>
-            <p className="text-olive-light">Add a new client to your website.</p>
+            <p className="text-olive-light">Add a new client to your portfolio.</p>
           </div>
           <Button variant="outline" onClick={() => navigate("/admin/clients")}>
             <ArrowLeft className="mr-2 h-4 w-4" /> Back to Clients
@@ -113,12 +107,12 @@ const ClientForm = () => {
 
               <FormField
                 control={form.control}
-                name="website"
+                name="website_url"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-olive">Website (Optional)</FormLabel>
+                    <FormLabel className="text-olive">Website URL (Optional)</FormLabel>
                     <FormControl>
-                      <Input placeholder="https://client-website.com" {...field} />
+                      <Input placeholder="https://example.com" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -127,39 +121,19 @@ const ClientForm = () => {
 
               <FormField
                 control={form.control}
-                name="description"
+                name="display_order"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-olive">Description (Optional)</FormLabel>
+                    <FormLabel className="text-olive">Display Order</FormLabel>
                     <FormControl>
-                      <Textarea
-                        placeholder="Brief description about the client"
-                        className="min-h-[100px]"
+                      <Input
+                        type="number"
+                        placeholder="0"
                         {...field}
+                        onChange={(e) => field.onChange(parseInt(e.target.value))}
                       />
                     </FormControl>
                     <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="active"
-                render={({ field }) => (
-                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md p-4 border border-olive/10">
-                    <FormControl>
-                      <Checkbox
-                        checked={field.value}
-                        onCheckedChange={field.onChange}
-                      />
-                    </FormControl>
-                    <div className="space-y-1 leading-none">
-                      <FormLabel className="text-olive">Active</FormLabel>
-                      <p className="text-sm text-olive-light">
-                        Show this client on the public website
-                      </p>
-                    </div>
                   </FormItem>
                 )}
               />

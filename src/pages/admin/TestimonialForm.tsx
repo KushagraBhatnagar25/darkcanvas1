@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -15,15 +14,12 @@ import { ArrowLeft, Save } from "lucide-react";
 
 const testimonialSchema = z.object({
   client_name: z.string().min(2, { message: "Client name must be at least 2 characters" }),
-  position: z.string().optional(),
   company: z.string().optional(),
+  position: z.string().optional(),
   content: z.string().min(10, { message: "Testimonial content must be at least 10 characters" }),
-  rating: z.string().refine((val) => {
-    const num = parseInt(val);
-    return !isNaN(num) && num >= 1 && num <= 5;
-  }, { message: "Rating must be between 1 and 5" }),
+  rating: z.number().min(1).max(5).optional(),
   image_url: z.string().optional(),
-  display_order: z.string().optional(),
+  display_order: z.number().default(0),
 });
 
 type TestimonialFormValues = z.infer<typeof testimonialSchema>;
@@ -36,12 +32,12 @@ const TestimonialForm = () => {
     resolver: zodResolver(testimonialSchema),
     defaultValues: {
       client_name: "",
-      position: "",
       company: "",
+      position: "",
       content: "",
-      rating: "5",
+      rating: 5,
       image_url: "",
-      display_order: "",
+      display_order: 0,
     },
   });
 
@@ -51,12 +47,12 @@ const TestimonialForm = () => {
       const { error } = await supabase.from("testimonials").insert([
         {
           client_name: values.client_name,
-          position: values.position || null,
           company: values.company || null,
+          position: values.position || null,
           content: values.content,
-          rating: parseInt(values.rating),
+          rating: values.rating || null,
           image_url: values.image_url || null,
-          display_order: values.display_order ? parseInt(values.display_order) : null,
+          display_order: values.display_order,
         },
       ]);
 
@@ -81,7 +77,7 @@ const TestimonialForm = () => {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-olive">Add New Testimonial</h1>
-            <p className="text-olive-light">Create a new client testimonial for your website.</p>
+            <p className="text-olive-light">Create a new client testimonial.</p>
           </div>
           <Button variant="outline" onClick={() => navigate("/admin/testimonials")}>
             <ArrowLeft className="mr-2 h-4 w-4" /> Back to Testimonials
@@ -105,35 +101,33 @@ const TestimonialForm = () => {
                 )}
               />
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <FormField
-                  control={form.control}
-                  name="position"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-olive">Position (Optional)</FormLabel>
-                      <FormControl>
-                        <Input placeholder="CEO, Manager, etc." {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+              <FormField
+                control={form.control}
+                name="company"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-olive">Company (Optional)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Client's company" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
-                <FormField
-                  control={form.control}
-                  name="company"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-olive">Company (Optional)</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Company name" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
+              <FormField
+                control={form.control}
+                name="position"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-olive">Position (Optional)</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Client's position" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               <FormField
                 control={form.control}
@@ -143,7 +137,7 @@ const TestimonialForm = () => {
                     <FormLabel className="text-olive">Testimonial Content</FormLabel>
                     <FormControl>
                       <Textarea
-                        placeholder="Enter the testimonial text here..."
+                        placeholder="What the client said about your work"
                         className="min-h-[150px]"
                         {...field}
                       />
@@ -153,35 +147,26 @@ const TestimonialForm = () => {
                 )}
               />
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <FormField
-                  control={form.control}
-                  name="rating"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-olive">Rating (1-5)</FormLabel>
-                      <FormControl>
-                        <Input type="number" min="1" max="5" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-
-                <FormField
-                  control={form.control}
-                  name="display_order"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel className="text-olive">Display Order (Optional)</FormLabel>
-                      <FormControl>
-                        <Input type="number" placeholder="1" {...field} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              </div>
+              <FormField
+                control={form.control}
+                name="rating"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-olive">Rating (1-5)</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        min={1}
+                        max={5}
+                        placeholder="5"
+                        {...field}
+                        onChange={(e) => field.onChange(parseInt(e.target.value))}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
 
               <FormField
                 control={form.control}
@@ -190,7 +175,26 @@ const TestimonialForm = () => {
                   <FormItem>
                     <FormLabel className="text-olive">Client Image URL (Optional)</FormLabel>
                     <FormControl>
-                      <Input placeholder="https://example.com/avatar.jpg" {...field} />
+                      <Input placeholder="https://example.com/client.jpg" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="display_order"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-olive">Display Order</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        placeholder="0"
+                        {...field}
+                        onChange={(e) => field.onChange(parseInt(e.target.value))}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

@@ -1,25 +1,23 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/lib/supabase";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { ArrowLeft, Save } from "lucide-react";
+import ImageUploader from "@/components/ImageUploader";
+import RichTextEditor from "@/components/RichTextEditor";
 
 const blogSchema = z.object({
-  title: z.string().min(3, { message: "Title must be at least 3 characters" }),
-  slug: z.string().min(3, { message: "Slug must be at least 3 characters" }),
+  title: z.string().min(2, { message: "Title must be at least 2 characters" }),
+  slug: z.string().min(2, { message: "Slug must be at least 2 characters" }),
+  excerpt: z.string().min(10, { message: "Excerpt must be at least 10 characters" }),
   content: z.string().min(10, { message: "Content must be at least 10 characters" }),
-  excerpt: z.string().optional(),
-  featured_image: z.string().optional(),
   published: z.boolean().default(false),
 });
 
@@ -28,15 +26,16 @@ type BlogFormValues = z.infer<typeof blogSchema>;
 const BlogForm = () => {
   const navigate = useNavigate();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [featuredImage, setFeaturedImage] = useState<string[]>([]);
+  const [contentImages, setContentImages] = useState<string[]>([]);
 
   const form = useForm<BlogFormValues>({
     resolver: zodResolver(blogSchema),
     defaultValues: {
       title: "",
       slug: "",
-      content: "",
       excerpt: "",
-      featured_image: "",
+      content: "",
       published: false,
     },
   });
@@ -46,12 +45,9 @@ const BlogForm = () => {
     try {
       const { error } = await supabase.from("blogs").insert([
         {
-          title: values.title,
-          slug: values.slug,
-          content: values.content,
-          excerpt: values.excerpt || null,
-          featured_image: values.featured_image || null,
-          published: values.published,
+          ...values,
+          featured_image: featuredImage[0] || null,
+          content_images: contentImages,
           published_at: values.published ? new Date().toISOString() : null,
         },
       ]);
@@ -67,21 +63,10 @@ const BlogForm = () => {
     }
   };
 
-  const generateSlug = () => {
-    const title = form.watch("title");
-    if (title) {
-      const slug = title
-        .toLowerCase()
-        .replace(/[^\w\s]/gi, "")
-        .replace(/\s+/g, "-");
-      form.setValue("slug", slug);
-    }
-  };
-
   return (
     <>
       <Helmet>
-        <title>Add New Blog | Admin Dashboard</title>
+        <title>Add New Blog Post | Admin Dashboard</title>
       </Helmet>
 
       <div className="space-y-6">
@@ -105,15 +90,7 @@ const BlogForm = () => {
                   <FormItem>
                     <FormLabel className="text-olive">Title</FormLabel>
                     <FormControl>
-                      <Input
-                        placeholder="Enter blog title"
-                        {...field}
-                        onBlur={() => {
-                          if (!form.getValues("slug")) {
-                            generateSlug();
-                          }
-                        }}
-                      />
+                      <Input placeholder="Enter blog title" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -126,14 +103,9 @@ const BlogForm = () => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-olive">Slug</FormLabel>
-                    <div className="flex gap-2">
-                      <FormControl>
-                        <Input placeholder="blog-post-slug" {...field} />
-                      </FormControl>
-                      <Button type="button" variant="outline" onClick={generateSlug}>
-                        Generate
-                      </Button>
-                    </div>
+                    <FormControl>
+                      <Input placeholder="Enter blog slug" {...field} />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -144,18 +116,36 @@ const BlogForm = () => {
                 name="excerpt"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-olive">Excerpt (Optional)</FormLabel>
+                    <FormLabel className="text-olive">Excerpt</FormLabel>
                     <FormControl>
-                      <Textarea
-                        placeholder="Brief summary of the blog post"
-                        className="min-h-[80px]"
-                        {...field}
-                      />
+                      <Input placeholder="Enter blog excerpt" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <FormLabel className="text-olive">Cover Image</FormLabel>
+                  <p className="text-sm text-olive-light">This will be the main image displayed on the blog listing and at the top of the post.</p>
+                  <ImageUploader
+                    folder="blog-featured"
+                    maxFiles={1}
+                    onUploadComplete={setFeaturedImage}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <FormLabel className="text-olive">Content Images</FormLabel>
+                  <p className="text-sm text-olive-light">These images can be used within your blog content. You can upload up to 10 images.</p>
+                  <ImageUploader
+                    folder="blog-content"
+                    maxFiles={10}
+                    onUploadComplete={setContentImages}
+                  />
+                </div>
+              </div>
 
               <FormField
                 control={form.control}
@@ -164,25 +154,10 @@ const BlogForm = () => {
                   <FormItem>
                     <FormLabel className="text-olive">Content</FormLabel>
                     <FormControl>
-                      <Textarea
-                        placeholder="Write your blog content here..."
-                        className="min-h-[300px]"
-                        {...field}
+                      <RichTextEditor
+                        content={field.value}
+                        onChange={field.onChange}
                       />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="featured_image"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-olive">Featured Image URL (Optional)</FormLabel>
-                    <FormControl>
-                      <Input placeholder="https://example.com/image.jpg" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -193,19 +168,16 @@ const BlogForm = () => {
                 control={form.control}
                 name="published"
                 render={({ field }) => (
-                  <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md p-4 border border-olive/10">
+                  <FormItem className="flex items-center space-x-2">
                     <FormControl>
-                      <Checkbox
+                      <input
+                        type="checkbox"
                         checked={field.value}
-                        onCheckedChange={field.onChange}
+                        onChange={field.onChange}
+                        className="h-4 w-4 rounded border-olive/20 text-olive focus:ring-olive"
                       />
                     </FormControl>
-                    <div className="space-y-1 leading-none">
-                      <FormLabel className="text-olive">Publish immediately</FormLabel>
-                      <p className="text-sm text-olive-light">
-                        If unchecked, the post will be saved as a draft
-                      </p>
-                    </div>
+                    <FormLabel className="text-olive">Publish immediately</FormLabel>
                   </FormItem>
                 )}
               />

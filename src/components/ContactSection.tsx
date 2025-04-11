@@ -1,8 +1,71 @@
-
+import { useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Phone, Mail, Clock, ArrowRight } from "lucide-react";
+import { toast } from "sonner";
 
 const ContactSection = () => {
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      // Basic validation
+      if (!formData.name || !formData.email || !formData.message) {
+        throw new Error("Please fill in all required fields");
+      }
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(formData.email)) {
+        throw new Error("Please enter a valid email address");
+      }
+
+      const { error } = await supabase
+        .from("contact_submissions")
+        .insert([
+          {
+            name: formData.name,
+            email: formData.email,
+            subject: formData.subject || "Contact Form Submission",
+            message: formData.message,
+            is_read: false,
+          },
+        ]);
+
+      if (error) throw error;
+
+      toast.success("Message sent successfully!");
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error("Error submitting form:", error);
+      toast.error(error instanceof Error ? error.message : "Failed to send message");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   return (
     <section className="py-16 px-6 md:px-12">
       <div className="container mx-auto">
@@ -17,7 +80,7 @@ const ContactSection = () => {
             </div>
             <div>
               <h3 className="font-semibold text-white mb-2">Reach Out to Us</h3>
-              <p className="text-olive-light">+91 123 456 7890</p>
+              <p className="text-olive-light">+919457425914</p>
               <p className="text-olive-light">Monday to Friday, 9am to 6pm</p>
             </div>
           </div>
@@ -29,7 +92,6 @@ const ContactSection = () => {
             <div>
               <h3 className="font-semibold text-white mb-2">Connect With Our Team</h3>
               <p className="text-olive-light">hello@napps.in</p>
-              <p className="text-olive-light">support@napps.in</p>
             </div>
           </div>
 
@@ -56,19 +118,27 @@ const ContactSection = () => {
               </p>
             </div>
             <div>
-              <form className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <input
                       type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleInputChange}
                       placeholder="Your Name"
+                      required
                       className="w-full bg-dark-300 border border-olive/20 rounded-md px-4 py-2 text-olive-light focus:border-olive focus:outline-none focus:ring-1 focus:ring-olive"
                     />
                   </div>
                   <div>
                     <input
                       type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleInputChange}
                       placeholder="Email Address"
+                      required
                       className="w-full bg-dark-300 border border-olive/20 rounded-md px-4 py-2 text-olive-light focus:border-olive focus:outline-none focus:ring-1 focus:ring-olive"
                     />
                   </div>
@@ -76,19 +146,30 @@ const ContactSection = () => {
                 <div>
                   <input
                     type="text"
+                    name="subject"
+                    value={formData.subject}
+                    onChange={handleInputChange}
                     placeholder="Subject"
                     className="w-full bg-dark-300 border border-olive/20 rounded-md px-4 py-2 text-olive-light focus:border-olive focus:outline-none focus:ring-1 focus:ring-olive"
                   />
                 </div>
                 <div>
                   <textarea
+                    name="message"
+                    value={formData.message}
+                    onChange={handleInputChange}
                     placeholder="Your Message"
                     rows={4}
+                    required
                     className="w-full bg-dark-300 border border-olive/20 rounded-md px-4 py-2 text-olive-light focus:border-olive focus:outline-none focus:ring-1 focus:ring-olive"
                   ></textarea>
                 </div>
-                <Button className="w-full bg-olive hover:bg-olive-dark text-dark">
-                  Send Message
+                <Button 
+                  type="submit" 
+                  className="w-full bg-olive hover:bg-olive-dark text-dark"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? "Sending..." : "Send Message"}
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </form>

@@ -1,4 +1,5 @@
-
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import { 
   Carousel,
   CarouselContent,
@@ -9,65 +10,125 @@ import {
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Quote } from "lucide-react";
+import { Skeleton } from "@/components/ui/skeleton";
+
+type Testimonial = {
+  id: string;
+  client_name: string;
+  company: string | null;
+  position: string | null;
+  rating: number | null;
+  content: string;
+  created_at: string;
+  updated_at: string;
+};
 
 const TestimonialsSection = () => {
-  const testimonials = [
-    {
-      id: 1,
-      name: "Sarah Johnson",
-      position: "CTO, HealthTech Inc",
-      content:
-        "Napps.in transformed our healthcare application with their innovative solutions. The team's expertise in both technology and our industry was impressive. Their inventory management system has streamlined our operations completely.",
-      rating: 5,
-    },
-    {
-      id: 2,
-      name: "Michael Chen",
-      position: "Director of Operations, FinanceHub",
-      content:
-        "We partnered with Napps.in for our financial analytics platform, and they exceeded our expectations. Their attention to security details and compliance requirements was outstanding. The POS system integration works flawlessly.",
-      rating: 5,
-    },
-    {
-      id: 3,
-      name: "Priya Sharma",
-      position: "CEO, EduLearn",
-      content:
-        "Working with Napps.in was a game-changer for our educational platform. Their team quickly understood our vision and turned it into a robust, scalable solution that our users love. Highly recommended for any software needs.",
-      rating: 4,
-    },
-    {
-      id: 4,
-      name: "Rajesh Kumar",
-      position: "Owner, Arjan Motors",
-      content:
-        "The inventory management system Napps.in built for our dealership has revolutionized how we track vehicles. We've reduced errors by 90% and the integrated POS makes sales transactions much smoother for our customers.",
-      rating: 5,
-    },
-    {
-      id: 5,
-      name: "Anita Desai",
-      position: "Manager, SRK Style",
-      content:
-        "Our e-commerce platform development with Napps.in was an excellent experience. Their team provided constant updates and made sure we understood every feature. The final product has significantly boosted our online sales.",
-      rating: 5,
-    }
-  ];
+  const [testimonials, setTestimonials] = useState<Testimonial[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const renderStars = (rating: number) => {
+  useEffect(() => {
+    async function fetchTestimonials() {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const { data, error } = await supabase
+          .from("testimonials")
+          .select("*")
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        setTestimonials(data || []);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "An error occurred");
+        console.error("Error fetching testimonials:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchTestimonials();
+  }, []);
+
+  const renderStars = (rating: number | null) => {
+    const ratingValue = rating || 5; // Default to 5 stars if rating is null
     return Array(5)
       .fill(0)
       .map((_, index) => (
         <span
           key={index}
           className={`text-lg ${
-            index < rating ? "text-yellow-500" : "text-gray-600"
+            index < ratingValue ? "text-yellow-500" : "text-gray-600"
           }`}
         >
           ★
         </span>
       ));
   };
+
+  if (loading) {
+    return (
+      <section className="py-20 px-6 md:px-12 bg-dark-100">
+        <div className="container mx-auto">
+          <div className="text-center mb-12">
+            <Badge variant="outline" className="bg-dark-200 text-olive mb-3">Testimonials</Badge>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+              What Our <span className="text-gradient-olive">Clients Say</span>
+            </h2>
+            <p className="text-olive-light max-w-2xl mx-auto">
+              Hear from businesses that have transformed their operations with our software solutions
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {[...Array(3)].map((_, i) => (
+              <Card key={i} className="glass-card border-olive/10">
+                <CardContent className="p-6">
+                  <div className="mb-4">
+                    <Skeleton className="h-6 w-6" />
+                  </div>
+                  <div className="flex mb-3">
+                    <Skeleton className="h-6 w-24" />
+                  </div>
+                  <div className="space-y-2 mb-6">
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-full" />
+                    <Skeleton className="h-4 w-3/4" />
+                  </div>
+                  <div>
+                    <Skeleton className="h-5 w-32 mb-2" />
+                    <Skeleton className="h-4 w-24" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="py-20 px-6 md:px-12 bg-dark-100">
+        <div className="container mx-auto">
+          <div className="text-center mb-12">
+            <Badge variant="outline" className="bg-dark-200 text-olive mb-3">Testimonials</Badge>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white">
+              What Our <span className="text-gradient-olive">Clients Say</span>
+            </h2>
+            <p className="text-olive-light max-w-2xl mx-auto">
+              Hear from businesses that have transformed their operations with our software solutions
+            </p>
+          </div>
+          <div className="text-red-500 text-center">Error: {error}</div>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="py-20 px-6 md:px-12 bg-dark-100">
@@ -100,8 +161,11 @@ const TestimonialsSection = () => {
                     <div className="flex mb-3">{renderStars(testimonial.rating)}</div>
                     <p className="text-olive-light mb-6 text-sm">{testimonial.content}</p>
                     <div>
-                      <h4 className="font-semibold text-white">{testimonial.name}</h4>
-                      <p className="text-sm text-olive-light">{testimonial.position}</p>
+                      <h4 className="font-semibold text-white">{testimonial.client_name}</h4>
+                      <p className="text-sm text-olive-light">
+                        {testimonial.position}
+                        {testimonial.company && `, ${testimonial.company}`}
+                      </p>
                     </div>
                   </CardContent>
                 </Card>

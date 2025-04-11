@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -18,10 +17,6 @@ const demoWorkSchema = z.object({
   slug: z.string().min(3, { message: "Slug must be at least 3 characters" }),
   client: z.string().optional(),
   description: z.string().min(10, { message: "Description must be at least 10 characters" }),
-  challenge: z.string().optional(),
-  solution: z.string().optional(),
-  results: z.string().optional(),
-  technologies: z.string().optional(),
   image_url: z.string().optional(),
 });
 
@@ -38,10 +33,6 @@ const DemoWorkForm = () => {
       slug: "",
       client: "",
       description: "",
-      challenge: "",
-      solution: "",
-      results: "",
-      technologies: "",
       image_url: "",
     },
   });
@@ -49,21 +40,12 @@ const DemoWorkForm = () => {
   const onSubmit = async (values: DemoWorkFormValues) => {
     setIsSubmitting(true);
     try {
-      // Convert comma-separated technologies to array
-      const technologies = values.technologies 
-        ? values.technologies.split(",").map(tech => tech.trim()) 
-        : [];
-
       const { error } = await supabase.from("demo_works").insert([
         {
           title: values.title,
           slug: values.slug,
           client: values.client || null,
           description: values.description,
-          challenge: values.challenge || null,
-          solution: values.solution || null,
-          results: values.results || null,
-          technologies: technologies,
           image_url: values.image_url || null,
         },
       ]);
@@ -185,80 +167,12 @@ const DemoWorkForm = () => {
 
               <FormField
                 control={form.control}
-                name="challenge"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-olive">Challenge (Optional)</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Describe the challenges faced"
-                        className="min-h-[100px]"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="solution"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-olive">Solution (Optional)</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Describe your solution"
-                        className="min-h-[100px]"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="results"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-olive">Results (Optional)</FormLabel>
-                    <FormControl>
-                      <Textarea
-                        placeholder="Describe the outcomes and results"
-                        className="min-h-[100px]"
-                        {...field}
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
-                name="technologies"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-olive">Technologies (Comma-separated)</FormLabel>
-                    <FormControl>
-                      <Input placeholder="React, Node.js, PostgreSQL" {...field} />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
-              <FormField
-                control={form.control}
                 name="image_url"
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-olive">Image URL (Optional)</FormLabel>
                     <FormControl>
-                      <Input placeholder="https://example.com/demo-work.jpg" {...field} />
+                      <Input placeholder="https://example.com/image.jpg" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

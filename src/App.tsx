@@ -1,4 +1,3 @@
-
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -26,6 +25,8 @@ import TestimonialForm from "./pages/admin/TestimonialForm";
 import ClientForm from "./pages/admin/ClientForm";
 import ContactResponse from "./pages/admin/ContactResponse";
 import AdminForm from "./pages/admin/AdminForm";
+import Blog from "./pages/Blog";
+import Blogs from "./pages/Blogs";
 
 const queryClient = new QueryClient();
 
@@ -60,6 +61,10 @@ const App = () => (
               <Route path="admins/new" element={<AdminForm />} />
               <Route path="settings" element={<SettingsPage />} />
             </Route>
+            
+            {/* Public routes */}
+            <Route path="/blogs" element={<Blogs />} />
+            <Route path="/blog/:id" element={<Blog />} />
             
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

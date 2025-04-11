@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
@@ -13,8 +12,9 @@ import { toast } from "sonner";
 import { ArrowLeft, Save } from "lucide-react";
 
 const adminSchema = z.object({
-  email: z.string().email({ message: "Please enter a valid email address" }),
-  password: z.string().min(6, { message: "Password must be at least 6 characters" }),
+  email: z.string().email({ message: "Invalid email address" }),
+  full_name: z.string().min(2, { message: "Full name must be at least 2 characters" }),
+  role: z.string().default("admin"),
 });
 
 type AdminFormValues = z.infer<typeof adminSchema>;
@@ -27,28 +27,23 @@ const AdminForm = () => {
     resolver: zodResolver(adminSchema),
     defaultValues: {
       email: "",
-      password: "",
+      full_name: "",
+      role: "admin",
     },
   });
 
   const onSubmit = async (values: AdminFormValues) => {
     setIsSubmitting(true);
     try {
-      const { data, error } = await supabase.auth.admin.createUser({
-        email: values.email,
-        password: values.password,
-        email_confirm: true,
-      });
-
-      if (error) {
-        // If admin API fails, try regular signup
-        const { error: signupError } = await supabase.auth.signUp({
+      const { error } = await supabase.from("admins").insert([
+        {
           email: values.email,
-          password: values.password,
-        });
-        
-        if (signupError) throw signupError;
-      }
+          full_name: values.full_name,
+          role: values.role,
+        },
+      ]);
+
+      if (error) throw error;
 
       toast.success("Admin user created successfully!");
       navigate("/admin/admins");
@@ -69,7 +64,7 @@ const AdminForm = () => {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-olive">Add New Admin</h1>
-            <p className="text-olive-light">Create a new administrator account.</p>
+            <p className="text-olive-light">Create a new admin user for the dashboard.</p>
           </div>
           <Button variant="outline" onClick={() => navigate("/admin/admins")}>
             <ArrowLeft className="mr-2 h-4 w-4" /> Back to Admins
@@ -84,7 +79,7 @@ const AdminForm = () => {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-olive">Email Address</FormLabel>
+                    <FormLabel className="text-olive">Email</FormLabel>
                     <FormControl>
                       <Input type="email" placeholder="admin@example.com" {...field} />
                     </FormControl>
@@ -95,12 +90,26 @@ const AdminForm = () => {
 
               <FormField
                 control={form.control}
-                name="password"
+                name="full_name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-olive">Password</FormLabel>
+                    <FormLabel className="text-olive">Full Name</FormLabel>
                     <FormControl>
-                      <Input type="password" placeholder="••••••••" {...field} />
+                      <Input placeholder="John Doe" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="role"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-olive">Role</FormLabel>
+                    <FormControl>
+                      <Input value="admin" disabled {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -109,7 +118,7 @@ const AdminForm = () => {
 
               <Button type="submit" disabled={isSubmitting} className="w-full md:w-auto">
                 <Save className="mr-2 h-4 w-4" />
-                {isSubmitting ? "Creating..." : "Create Admin User"}
+                {isSubmitting ? "Saving..." : "Save Admin"}
               </Button>
             </form>
           </Form>

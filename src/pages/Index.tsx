@@ -1,4 +1,3 @@
-
 import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
@@ -10,6 +9,7 @@ import ProductSection from "@/components/ProductSection";
 import IndustriesSection from "@/components/IndustriesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ContactSection from "@/components/ContactSection";
+import { BlogsSection } from "@/components/BlogsSection";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -40,6 +40,7 @@ const Index = () => {
           <ProductSection />
           <IndustriesSection />
           <TestimonialsSection />
+          <BlogsSection />
           <ContactSection />
         </main>
         <Footer />

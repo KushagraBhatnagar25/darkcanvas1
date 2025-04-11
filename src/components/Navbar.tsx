@@ -1,4 +1,3 @@
-
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Menu, X, User } from "lucide-react";
@@ -57,10 +56,11 @@ const Navbar = () => {
 const NavLinks = ({ mobile = false }: { mobile?: boolean }) => {
   const links = [
     { name: "Home", path: "/" },
-    { name: "Services", path: "#services" },
-    { name: "About", path: "#about" },
-    { name: "Products", path: "#products" },
-    { name: "Clients", path: "#clients" },
+    { name: "Services", path: "/services" },
+    { name: "About", path: "/about" },
+    { name: "Products", path: "/products" },
+    { name: "Clients", path: "/clients" },
+    { name: "Blogs", path: "/blogs" },
   ];
 
   return (
