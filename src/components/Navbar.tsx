@@ -1,7 +1,7 @@
 
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, User } from "lucide-react";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -20,9 +20,14 @@ const Navbar = () => {
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center space-x-8">
           <NavLinks />
-          <Button className="bg-olive hover:bg-olive-dark text-dark font-medium">
-            Contact Us
-          </Button>
+          <div className="flex items-center space-x-4">
+            <a href="/admin" className="text-olive hover:text-olive-light transition-colors">
+              <User size={20} />
+            </a>
+            <Button className="bg-olive hover:bg-olive-dark text-dark font-medium">
+              Contact Us
+            </Button>
+          </div>
         </div>
 
         {/* Mobile Navigation Toggle */}
@@ -36,6 +41,9 @@ const Navbar = () => {
         <div className="md:hidden absolute top-16 left-0 right-0 bg-dark-100 border-b border-olive/10 py-4 px-6 animate-fade-in">
           <div className="flex flex-col space-y-4">
             <NavLinks mobile />
+            <a href="/admin" className="flex items-center text-olive hover:text-olive-light transition-colors py-2 border-b border-olive/10">
+              <User size={20} className="mr-2" /> Admin
+            </a>
             <Button className="bg-olive hover:bg-olive-dark text-dark font-medium w-full">
               Contact Us
             </Button>
