@@ -31,8 +31,10 @@ const SettingsPage = () => {
   useEffect(() => {
     const fetchSettings = async () => {
       try {
-        // Use type assertion to completely bypass TypeScript type checking
-        const { data, error } = await (supabase.from("settings").select("*") as any);
+        // Cast the entire supabase object to any to bypass type checking
+        const supabaseAny = supabase as any;
+        
+        const { data, error } = await supabaseAny.from("settings").select("*");
 
         if (error) throw error;
 
@@ -78,11 +80,13 @@ const SettingsPage = () => {
     setError(null);
 
     try {
-      // Update each setting in the database using a simpler approach
+      // Cast the entire supabase object to any to bypass type checking
+      const supabaseAny = supabase as any;
+      
+      // Update each setting in the database
       const updatePromises = Object.entries(smtpSettings).map(([name, value]) => {
-        // Use type assertion to bypass TypeScript type checking
-        return (supabase
-          .from("settings") as any)
+        return supabaseAny
+          .from("settings")
           .update({ value, updated_at: new Date().toISOString() })
           .eq("name", name);
       });

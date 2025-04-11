@@ -24,14 +24,15 @@ const AdminDashboard = () => {
   useEffect(() => {
     const fetchCounts = async () => {
       try {
-        // Use type assertion to completely bypass TypeScript type checking
-        // This is necessary because the Database type definitions don't include our tables yet
-        const blogsResult = await (supabase.from('blogs').select('*', { count: 'exact', head: true }) as any);
-        const productsResult = await (supabase.from('products').select('*', { count: 'exact', head: true }) as any);
-        const demoWorksResult = await (supabase.from('demo_works').select('*', { count: 'exact', head: true }) as any);
-        const testimonialsResult = await (supabase.from('testimonials').select('*', { count: 'exact', head: true }) as any);
-        const clientsResult = await (supabase.from('clients').select('*', { count: 'exact', head: true }) as any);
-        const contactsResult = await (supabase.from('contact_submissions').select('*', { count: 'exact', head: true }) as any);
+        // Cast the entire supabase object to any to bypass type checking
+        const supabaseAny = supabase as any;
+        
+        const blogsResult = await supabaseAny.from('blogs').select('*', { count: 'exact', head: true });
+        const productsResult = await supabaseAny.from('products').select('*', { count: 'exact', head: true });
+        const demoWorksResult = await supabaseAny.from('demo_works').select('*', { count: 'exact', head: true });
+        const testimonialsResult = await supabaseAny.from('testimonials').select('*', { count: 'exact', head: true });
+        const clientsResult = await supabaseAny.from('clients').select('*', { count: 'exact', head: true });
+        const contactsResult = await supabaseAny.from('contact_submissions').select('*', { count: 'exact', head: true });
 
         setCounts({
           blogs: blogsResult.count || 0,
