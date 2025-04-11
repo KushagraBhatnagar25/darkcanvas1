@@ -3,10 +3,10 @@ import { Helmet } from "react-helmet-async";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import StatsSection from "@/components/StatsSection";
-import TrustedBySection from "@/components/TrustedBySection";
+import FeaturedProjects from "@/components/FeaturedProjects";
 import ServicesSection from "@/components/ServicesSection";
 import ProcessSection from "@/components/ProcessSection";
-import ProductsSection from "@/components/ProductsSection";
+import ProductSection from "@/components/ProductSection";
 import IndustriesSection from "@/components/IndustriesSection";
 import TestimonialsSection from "@/components/TestimonialsSection";
 import ContactSection from "@/components/ContactSection";
@@ -16,16 +16,16 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>Napps.in | Software & SaaS Solutions</title>
-        <meta name="description" content="Napps.in provides enterprise software solutions, SaaS products, and digital transformation services for businesses of all sizes." />
-        <meta name="keywords" content="software development, SaaS, enterprise software, digital transformation, software solutions, web development, mobile apps" />
-        <meta property="og:title" content="Napps.in | Software & SaaS Solutions" />
-        <meta property="og:description" content="Transform your business with strategic software solutions and SaaS products from Napps.in" />
+        <title>Napps.in | Enterprise Software & SaaS Solutions</title>
+        <meta name="description" content="Napps.in provides enterprise software solutions including inventory management with POS, SaaS products, and digital transformation services for businesses of all sizes." />
+        <meta name="keywords" content="inventory management, POS system, software development, SaaS, enterprise software, digital transformation, software solutions, web development, mobile apps" />
+        <meta property="og:title" content="Napps.in | Enterprise Software & SaaS Solutions" />
+        <meta property="og:description" content="Transform your business with strategic software solutions, inventory management systems and SaaS products from Napps.in" />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://napps.in" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Napps.in | Software & SaaS Solutions" />
-        <meta name="twitter:description" content="Transform your business with strategic software solutions and SaaS products from Napps.in" />
+        <meta name="twitter:title" content="Napps.in | Enterprise Software & SaaS Solutions" />
+        <meta name="twitter:description" content="Transform your business with strategic software solutions, inventory management systems and SaaS products from Napps.in" />
         <link rel="canonical" href="https://napps.in" />
       </Helmet>
 
@@ -34,10 +34,10 @@ const Index = () => {
         <main>
           <HeroSection />
           <StatsSection />
-          <TrustedBySection />
+          <FeaturedProjects />
           <ServicesSection />
           <ProcessSection />
-          <ProductsSection />
+          <ProductSection />
           <IndustriesSection />
           <TestimonialsSection />
           <ContactSection />
