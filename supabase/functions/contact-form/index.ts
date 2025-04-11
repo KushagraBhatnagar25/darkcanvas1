@@ -1,4 +1,3 @@
-
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.38.4";
 
@@ -7,6 +6,12 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
+// Initialize Supabase client with environment variables
+const supabaseClient = createClient(
+  "https://qbluoqlhfqglztoyzqnz.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFibHVvcWxoZnFnbHp0b3l6cW56Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDQ0MDMwMTUsImV4cCI6MjA1OTk3OTAxNX0.88Y9AgaW-yswBneUdIZTYmvFHnDV5mAbt_CANGMNoZg"
+);
+
 serve(async (req) => {
   // Handle CORS preflight requests
   if (req.method === "OPTIONS") {
@@ -14,11 +19,6 @@ serve(async (req) => {
   }
 
   try {
-    const supabaseClient = createClient(
-      Deno.env.get("SUPABASE_URL") as string,
-      Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") as string
-    );
-
     const { name, email, subject, message } = await req.json();
 
     // Validate form data
