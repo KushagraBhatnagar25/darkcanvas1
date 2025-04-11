@@ -14,7 +14,8 @@ import {
   Settings,
   LogOut,
   Menu,
-  X
+  X,
+  Plus
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -82,13 +83,47 @@ const AdminLayout = () => {
 
   const navItems = [
     { title: "Dashboard", icon: <LayoutDashboard size={20} />, path: "/admin" },
-    { title: "Blogs", icon: <FileText size={20} />, path: "/admin/blogs" },
-    { title: "Products", icon: <Package size={20} />, path: "/admin/products" },
-    { title: "Demo Works", icon: <Briefcase size={20} />, path: "/admin/demo-works" },
-    { title: "Testimonials", icon: <MessageSquare size={20} />, path: "/admin/testimonials" },
-    { title: "Clients", icon: <Users size={20} />, path: "/admin/clients" },
-    { title: "Contact Submissions", icon: <Mail size={20} />, path: "/admin/contact-submissions" },
-    { title: "Admins", icon: <Users size={20} />, path: "/admin/admins" },
+    { 
+      title: "Blogs", 
+      icon: <FileText size={20} />, 
+      path: "/admin/blogs",
+      addNew: { path: "/admin/blogs/new", title: "Add Blog" }
+    },
+    { 
+      title: "Products", 
+      icon: <Package size={20} />, 
+      path: "/admin/products",
+      addNew: { path: "/admin/products/new", title: "Add Product" }
+    },
+    { 
+      title: "Demo Works", 
+      icon: <Briefcase size={20} />, 
+      path: "/admin/demo-works",
+      addNew: { path: "/admin/demo-works/new", title: "Add Demo Work" }
+    },
+    { 
+      title: "Testimonials", 
+      icon: <MessageSquare size={20} />, 
+      path: "/admin/testimonials",
+      addNew: { path: "/admin/testimonials/new", title: "Add Testimonial" }
+    },
+    { 
+      title: "Clients", 
+      icon: <Users size={20} />, 
+      path: "/admin/clients",
+      addNew: { path: "/admin/clients/new", title: "Add Client" }
+    },
+    { 
+      title: "Contact Submissions", 
+      icon: <Mail size={20} />, 
+      path: "/admin/contact-submissions" 
+    },
+    { 
+      title: "Admins", 
+      icon: <Users size={20} />, 
+      path: "/admin/admins",
+      addNew: { path: "/admin/admins/new", title: "Add Admin" }
+    },
     { title: "Settings", icon: <Settings size={20} />, path: "/admin/settings" },
   ];
 
@@ -122,15 +157,27 @@ const AdminLayout = () => {
 
           <nav className="flex-1 p-4 space-y-1 overflow-y-auto">
             {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className="flex items-center px-4 py-3 text-olive-light hover:bg-dark-100 hover:text-olive rounded-md transition-colors"
-                onClick={() => setSidebarOpen(false)}
-              >
-                <span className="mr-3">{item.icon}</span>
-                {item.title}
-              </Link>
+              <div key={item.path} className="space-y-1">
+                <Link
+                  to={item.path}
+                  className="flex items-center px-4 py-3 text-olive-light hover:bg-dark-100 hover:text-olive rounded-md transition-colors"
+                  onClick={() => setSidebarOpen(false)}
+                >
+                  <span className="mr-3">{item.icon}</span>
+                  {item.title}
+                </Link>
+                
+                {item.addNew && (
+                  <Link
+                    to={item.addNew.path}
+                    className="flex items-center px-4 py-2 ml-8 text-sm text-olive-light/80 hover:bg-dark-100 hover:text-olive rounded-md transition-colors"
+                    onClick={() => setSidebarOpen(false)}
+                  >
+                    <Plus size={16} className="mr-2" />
+                    {item.addNew.title}
+                  </Link>
+                )}
+              </div>
             ))}
           </nav>
 

@@ -19,6 +19,13 @@ import AdminTestimonials from "./pages/AdminTestimonials";
 import AdminClients from "./pages/AdminClients";
 import AdminContacts from "./pages/AdminContacts";
 import SettingsPage from "./pages/SettingsPage";
+import BlogForm from "./pages/admin/BlogForm";
+import ProductForm from "./pages/admin/ProductForm";
+import DemoWorkForm from "./pages/admin/DemoWorkForm";
+import TestimonialForm from "./pages/admin/TestimonialForm";
+import ClientForm from "./pages/admin/ClientForm";
+import ContactResponse from "./pages/admin/ContactResponse";
+import AdminForm from "./pages/admin/AdminForm";
 
 const queryClient = new QueryClient();
 
@@ -38,14 +45,20 @@ const App = () => (
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboard />} />
               <Route path="blogs" element={<AdminBlogs />} />
+              <Route path="blogs/new" element={<BlogForm />} />
               <Route path="products" element={<AdminProducts />} />
+              <Route path="products/new" element={<ProductForm />} />
               <Route path="demo-works" element={<AdminDemoWorks />} />
+              <Route path="demo-works/new" element={<DemoWorkForm />} />
               <Route path="testimonials" element={<AdminTestimonials />} />
+              <Route path="testimonials/new" element={<TestimonialForm />} />
               <Route path="clients" element={<AdminClients />} />
+              <Route path="clients/new" element={<ClientForm />} />
               <Route path="contact-submissions" element={<AdminContacts />} />
+              <Route path="contact-submissions/:id" element={<ContactResponse />} />
               <Route path="admins" element={<AdminUsers />} />
+              <Route path="admins/new" element={<AdminForm />} />
               <Route path="settings" element={<SettingsPage />} />
-              {/* Add other admin routes here */}
             </Route>
             
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
