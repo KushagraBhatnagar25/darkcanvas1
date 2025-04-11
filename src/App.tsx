@@ -12,6 +12,12 @@ import ResetPassword from "./pages/ResetPassword";
 import AdminLayout from "./components/AdminLayout";
 import AdminDashboard from "./pages/AdminDashboard";
 import AdminUsers from "./pages/AdminUsers";
+import AdminBlogs from "./pages/AdminBlogs";
+import AdminProducts from "./pages/AdminProducts";
+import AdminDemoWorks from "./pages/AdminDemoWorks";
+import AdminTestimonials from "./pages/AdminTestimonials";
+import AdminClients from "./pages/AdminClients";
+import AdminContacts from "./pages/AdminContacts";
 import SettingsPage from "./pages/SettingsPage";
 
 const queryClient = new QueryClient();
@@ -31,6 +37,12 @@ const App = () => (
             {/* Admin routes */}
             <Route path="/admin" element={<AdminLayout />}>
               <Route index element={<AdminDashboard />} />
+              <Route path="blogs" element={<AdminBlogs />} />
+              <Route path="products" element={<AdminProducts />} />
+              <Route path="demo-works" element={<AdminDemoWorks />} />
+              <Route path="testimonials" element={<AdminTestimonials />} />
+              <Route path="clients" element={<AdminClients />} />
+              <Route path="contact-submissions" element={<AdminContacts />} />
               <Route path="admins" element={<AdminUsers />} />
               <Route path="settings" element={<SettingsPage />} />
               {/* Add other admin routes here */}

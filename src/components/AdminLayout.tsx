@@ -10,6 +10,7 @@ import {
   Briefcase,
   MessageSquare,
   Users,
+  Mail,
   Settings,
   LogOut,
   Menu,
@@ -86,6 +87,7 @@ const AdminLayout = () => {
     { title: "Demo Works", icon: <Briefcase size={20} />, path: "/admin/demo-works" },
     { title: "Testimonials", icon: <MessageSquare size={20} />, path: "/admin/testimonials" },
     { title: "Clients", icon: <Users size={20} />, path: "/admin/clients" },
+    { title: "Contact Submissions", icon: <Mail size={20} />, path: "/admin/contact-submissions" },
     { title: "Admins", icon: <Users size={20} />, path: "/admin/admins" },
     { title: "Settings", icon: <Settings size={20} />, path: "/admin/settings" },
   ];
