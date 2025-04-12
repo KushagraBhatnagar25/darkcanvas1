@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MousePointerClick, ArrowRight, ChevronRight, Store, ShoppingBag, Hospital, Home } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const HeroSection = () => {
   const industries = [
@@ -34,14 +35,18 @@ const HeroSection = () => {
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 mb-12">
-            <Button className="bg-olive hover:bg-olive-dark text-dark px-6 py-6 font-medium text-base">
-              Get Started
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
-            <Button variant="outline" className="border-olive text-olive hover:bg-olive/10 py-6">
-              Our Services
-              <ChevronRight className="ml-1 h-5 w-5" />
-            </Button>
+            <Link to="/contact" className="block">
+              <Button className="bg-olive hover:bg-olive-dark text-dark px-6 py-6 font-medium text-base">
+                Get Started
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+            <Link to="/services" className="block">
+              <Button variant="outline" className="border-olive text-olive hover:bg-olive/10 py-6">
+                Our Services
+                <ChevronRight className="ml-1 h-5 w-5" />
+              </Button>
+            </Link>
           </div>
           
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 w-full">
@@ -50,10 +55,10 @@ const HeroSection = () => {
               return (
                 <div 
                   key={index} 
-                  className="p-4 glass-card rounded-lg border border-olive/10 hover:border-olive/30 transition-all group"
+                  className="p-4 glass-card rounded-lg border border-olive/10"
                 >
                   <div className="flex flex-col items-center gap-2">
-                    <div className="p-3 rounded-full bg-olive/10 group-hover:bg-olive/20 transition-colors">
+                    <div className="p-3 rounded-full bg-olive/10">
                       <Icon className="h-5 w-5 text-olive" />
                     </div>
                     <p className="text-olive font-medium">{industry.name}</p>
