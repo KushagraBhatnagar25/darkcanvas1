@@ -49,6 +49,7 @@ import CookiePolicy from "./pages/CookiePolicy";
 import Security from "./pages/Security";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import Products from "@/pages/Products";
 
 const queryClient = new QueryClient();
 
@@ -71,6 +72,11 @@ function App() {
           <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
           <link rel="mask-icon" href="/favicon.svg" color="#3E8B47" />
           <meta name="theme-color" content="#1A1A1A" />
+          <style>{`
+            body {
+              padding-top: 84px;
+            }
+          `}</style>
         </Helmet>
 
         <Router>
@@ -126,6 +132,7 @@ function App() {
                   <Route path="/terms-of-service" element={<TermsOfService />} />
                   <Route path="/cookie-policy" element={<CookiePolicy />} />
                   <Route path="/security" element={<Security />} />
+                  <Route path="/products" element={<Products />} />
                   <Route path="/*" element={<NotFound />} />
                 </Routes>
               </main>
