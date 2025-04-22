@@ -64,3 +64,6 @@ npm install
 
 # 4. Start the development server
 npm run dev
+
+#5. To build (optional)
+npm run build
