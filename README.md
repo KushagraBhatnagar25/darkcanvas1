@@ -1,44 +1,60 @@
-Welcome to Napps – Software Company Portfolio
-🌐 Live URL
-Visit Now: https://napps.in
+# 🚀 Welcome to Napps – Software Company Portfolio
 
-🧾 Project Overview
-This is the official portfolio website of Napps, a forward-thinking software company. The site showcases our work, services, and expertise in crafting modern digital solutions. Built with the latest frontend technologies, this project offers a sleek and fast user experience with a clean developer experience under the hood.
+🌐 **Live URL**  
+👉 [Visit Now](https://napps.in)
 
-🧰 Tech Stack
-This project is built using:
+---
 
-Vite – Ultra-fast frontend tooling
+## 🧾 Project Overview
 
-TypeScript – Type-safe development
+This is the official portfolio website of **Napps**, a forward-thinking software company. The site highlights our work, services, and expertise in building modern digital solutions.  
 
-React – Component-based UI
+Built with the latest frontend technologies, this project ensures:
+- ⚡ A fast and sleek user experience  
+- 🧑‍💻 A clean and enjoyable developer workflow  
 
-Tailwind CSS – Utility-first styling framework
+---
 
-shadcn/ui – Beautiful and customizable UI components
+## 🧰 Tech Stack
 
-👨‍💻 Author
-Developed and maintained by Azam
-https://napps.in
+This project is powered by:
 
-🚀 Getting Started
-To run this project locally, ensure that you have Node.js and npm installed. We recommend using nvm (Node Version Manager) for managing node versions easily.
+- ⚡ **Vite** – Ultra-fast frontend tooling  
+- 🛡 **TypeScript** – Type-safe development  
+- ⚛️ **React** – Component-based UI library  
+- 🎨 **Tailwind CSS** – Utility-first styling framework  
+- 🧩 **shadcn/ui** – Beautiful, customizable UI components  
 
-📦 Prerequisites
-Node.js (v18 or above recommended)
+---
 
-npm (v9 or above)
+## 👨‍💻 Author
 
-Install Node.js with nvm (optional but recommended)
-Follow the instructions: https://github.com/nvm-sh/nvm#installing-and-updating
+Crafted with care by **Azam**  
+🌐 [https://napps.in](https://napps.in)
 
-🛠️ Installation & Setup
-bash
-Copy
-Edit
+---
+
+## 🚀 Getting Started
+
+To run this project locally, make sure you have **Node.js** and **npm** installed.  
+We recommend using **nvm** (Node Version Manager) for easier Node.js version management.
+
+---
+
+### 📦 Prerequisites
+
+- ✅ Node.js (v18 or above recommended)  
+- ✅ npm (v9 or above)  
+
+> 💡 _Install Node.js with [nvm](https://github.com/nvm-sh/nvm#installing-and-updating) for hassle-free version control._
+
+---
+
+### 🛠️ Installation & Setup
+
+```bash
 # 1. Clone the repository
-git clone https://github.com/naazapps-com/napps-dark-canvas
+git clone <YOUR_GIT_URL>
 
 # 2. Navigate into the project directory
 cd napps-portfolio
@@ -48,34 +64,3 @@ npm install
 
 # 4. Start the development server
 npm run dev
-The project will be live at http://localhost:5173 by default.
-
-📦 Build for Production
-To generate an optimized production build, run:
-
-bash
-Copy
-Edit
-npm run build
-To preview the production build locally:
-
-bash
-Copy
-Edit
-npm run preview
-🛠️ Customization
-Tailwind config: tailwind.config.ts
-
-shadcn components: located in the components/ui directory
-
-Pages and layout: edit in the src folder
-
-
-✨ Highlights
-Fully responsive modern UI
-
-Fast-loading and optimized build
-
-Clean and modular codebase
-
-Easy to extend and customize
