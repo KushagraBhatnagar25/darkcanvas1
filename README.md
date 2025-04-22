@@ -38,7 +38,7 @@ bash
 Copy
 Edit
 # 1. Clone the repository
-git clone [<YOUR_GIT_URL>](https://github.com/naazapps-com/napps-dark-canvas)
+git clone https://github.com/naazapps-com/napps-dark-canvas
 
 # 2. Navigate into the project directory
 cd napps-portfolio
