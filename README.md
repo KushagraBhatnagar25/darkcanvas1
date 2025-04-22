@@ -70,18 +70,6 @@ shadcn components: located in the components/ui directory
 
 Pages and layout: edit in the src folder
 
-🌐 Deploying Your Portfolio
-You can deploy this project to any modern frontend host like:
-
-Vercel
-
-Netlify
-
-Cloudflare Pages
-
-GitHub Pages
-
-Your own VPS/server
 
 ✨ Highlights
 Fully responsive modern UI
