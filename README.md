@@ -1,73 +1,93 @@
-# Welcome to your Lovable project
+Welcome to Napps – Software Company Portfolio
+🌐 Live URL
+Visit Now: https://napps.in
 
-## Project info
+🧾 Project Overview
+This is the official portfolio website of Napps, a forward-thinking software company. The site showcases our work, services, and expertise in crafting modern digital solutions. Built with the latest frontend technologies, this project offers a sleek and fast user experience with a clean developer experience under the hood.
 
-**URL**: https://lovable.dev/projects/8f3dab4c-67d1-4e5e-8b13-94f038ce56ae
+🧰 Tech Stack
+This project is built using:
 
-## How can I edit this code?
+Vite – Ultra-fast frontend tooling
 
-There are several ways of editing your application.
+TypeScript – Type-safe development
 
-**Use Lovable**
+React – Component-based UI
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/8f3dab4c-67d1-4e5e-8b13-94f038ce56ae) and start prompting.
+Tailwind CSS – Utility-first styling framework
 
-Changes made via Lovable will be committed automatically to this repo.
+shadcn/ui – Beautiful and customizable UI components
 
-**Use your preferred IDE**
+👨‍💻 Author
+Developed and maintained by Azam
+https://napps.in
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+🚀 Getting Started
+To run this project locally, ensure that you have Node.js and npm installed. We recommend using nvm (Node Version Manager) for managing node versions easily.
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+📦 Prerequisites
+Node.js (v18 or above recommended)
 
-Follow these steps:
+npm (v9 or above)
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
+Install Node.js with nvm (optional but recommended)
+Follow the instructions: https://github.com/nvm-sh/nvm#installing-and-updating
+
+🛠️ Installation & Setup
+bash
+Copy
+Edit
+# 1. Clone the repository
 git clone <YOUR_GIT_URL>
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# 2. Navigate into the project directory
+cd napps-portfolio
 
-# Step 3: Install the necessary dependencies.
-npm i
+# 3. Install dependencies
+npm install
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# 4. Start the development server
 npm run dev
-```
+The project will be live at http://localhost:5173 by default.
 
-**Edit a file directly in GitHub**
+📦 Build for Production
+To generate an optimized production build, run:
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+bash
+Copy
+Edit
+npm run build
+To preview the production build locally:
 
-**Use GitHub Codespaces**
+bash
+Copy
+Edit
+npm run preview
+🛠️ Customization
+Tailwind config: tailwind.config.ts
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+shadcn components: located in the components/ui directory
 
-## What technologies are used for this project?
+Pages and layout: edit in the src folder
 
-This project is built with:
+🌐 Deploying Your Portfolio
+You can deploy this project to any modern frontend host like:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Vercel
 
-## How can I deploy this project?
+Netlify
 
-Simply open [Lovable](https://lovable.dev/projects/8f3dab4c-67d1-4e5e-8b13-94f038ce56ae) and click on Share -> Publish.
+Cloudflare Pages
 
-## Can I connect a custom domain to my Lovable project?
+GitHub Pages
 
-Yes it is!
+Your own VPS/server
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+✨ Highlights
+Fully responsive modern UI
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Fast-loading and optimized build
+
+Clean and modular codebase
+
+Easy to extend and customize
