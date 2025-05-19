@@ -67,9 +67,9 @@ const ContactSection = () => {
   };
 
   return (
-    <section className="py-16 px-6 md:px-12">
-      <div className="container mx-auto">
-        <h2 className="text-3xl font-bold mb-12 text-center text-white">
+    <section className="py-16 px-6 md:px-12 ">
+      <div className="  mx-auto">
+        <h2 className="text-3xl font-bold   mb-12 text-center text-white">
           Let's talk <span className="text-gradient-olive">today</span>
         </h2>
 

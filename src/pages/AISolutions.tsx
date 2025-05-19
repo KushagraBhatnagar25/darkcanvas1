@@ -34,7 +34,7 @@ import {
   Upload, 
   User, 
   Globe2, 
-  ChartPie, 
+  // ChartPie, 
   Server, 
   Brain, 
   ShieldAlert, 
@@ -910,7 +910,7 @@ const AISolutions = () => {
                     Increased Efficiency
                   </li>
                   <li className="flex items-center gap-2">
-                    <ChartPie className="w-4 h-4 text-olive" />
+                   {/* /* <ChartPie className="w-4 h-4 text-olive" />*/ }
                     Better Analytics
                   </li>
                   <li className="flex items-center gap-2">
