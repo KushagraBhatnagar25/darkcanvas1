@@ -176,8 +176,8 @@ export default function Products() {
       if (!product) return false;
       const name = product.name?.toLowerCase() || "";
       const description = product.description?.toLowerCase() || "";
-      return name.includes(searchTerm.toLowerCase()) || 
-             description.includes(searchTerm.toLowerCase());
+      return name.includes(searchTerm.toLowerCase()) ||
+        description.includes(searchTerm.toLowerCase());
     });
 
     setFilteredProducts(filtered);
@@ -188,7 +188,7 @@ export default function Products() {
   };
 
   return (
-    <div className="min-h-screen bg-dark">
+    <div className="min-h-screen bg-dark mb-5">
       <Helmet>
         <title>Digital Products | Napps.in</title>
         <meta name="description" content="Explore our collection of digital products and software solutions" />
@@ -222,9 +222,8 @@ export default function Products() {
               <div className="flex gap-2">
                 <Button
                   variant="outline"
-                  className={`border-olive/20 text-olive hover:bg-olive/10 ${
-                    viewMode === 'grid' ? 'bg-olive/10' : ''
-                  }`}
+                  className={`border-olive/20 text-olive hover:bg-olive/10 ${viewMode === 'grid' ? 'bg-olive/10' : ''
+                    }`}
                   onClick={() => handleViewModeChange('grid')}
                 >
                   <Grid className="mr-2 h-4 w-4" />
@@ -232,9 +231,8 @@ export default function Products() {
                 </Button>
                 <Button
                   variant="outline"
-                  className={`border-olive/10 text-olive hover:bg-olive/10 ${
-                    viewMode === 'list' ? 'bg-olive/10' : ''
-                  }`}
+                  className={`border-olive/10 text-olive hover:bg-olive/10 ${viewMode === 'list' ? 'bg-olive/10' : ''
+                    }`}
                   onClick={() => handleViewModeChange('list')}
                 >
                   <List className="mr-2 h-4 w-4" />
@@ -285,21 +283,21 @@ export default function Products() {
               Why Choose Our Products?
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="glass-card border-olive/10 p-6 hover:border-olive/30 transition-all">
+              <div className="glass-card border-olive/10 p-6 hover:border-olive/30 transition-all    ">
                 <Shield className="w-6 h-6 text-olive mb-2" />
                 <h3 className="font-semibold text-white mb-2">Secure</h3>
                 <p className="text-olive-light">
                   Built with security in mind to protect your data and business.
                 </p>
               </div>
-              <div className="glass-card border-olive/10 p-6 hover:border-olive/30 transition-all">
-                <Users className="w-6 h-6 text-olive mb-2" />
+              <div className="glass-card border-olive/10 p-6 hover:border-olive/30 transition-all    ">
+                <Users className="w-6 h-6 text-olive mb-2 " />
                 <h3 className="font-semibold text-white mb-2">Support</h3>
                 <p className="text-olive-light">
                   24/7 support and dedicated customer service team.
                 </p>
               </div>
-              <div className="glass-card border-olive/10 p-6 hover:border-olive/30 transition-all">
+              <div className="glass-card border-olive/10 p-6 hover:border-olive/30 transition-all  ">
                 <BarChart2 className="w-6 h-6 text-olive mb-2" />
                 <h3 className="font-semibold text-white mb-2">Scalable</h3>
                 <p className="text-olive-light">

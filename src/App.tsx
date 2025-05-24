@@ -51,6 +51,9 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Products from "@/pages/Products";
 
+//  import'./App.css'
+
+
 const queryClient = new QueryClient();
 
 function App() {
