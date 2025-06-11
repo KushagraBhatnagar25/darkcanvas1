@@ -145,7 +145,7 @@ const Contact = () => {
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.5 }}
             >
-              <div className="glass-card rounded-lg p-8">
+              <div className="glass-card rounded-lg p-8 ">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   <div>
                     <h3 className="text-2xl font-semibold mb-4 text-white">

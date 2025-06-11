@@ -4,10 +4,13 @@ import { Helmet } from "react-helmet-async";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
-import { Package, Plus, Edit, Trash2, Search, FilterX } from "lucide-react";
+import { Package, Plus, Edit, Trash2, Search, FilterX, Import } from "lucide-react";
 import { format } from "date-fns";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+
+import EditProductForm from '@/components/EditProduct';
+
 import {
   Table,
   TableBody,
@@ -34,32 +37,59 @@ type Product = {
 };
 
 const AdminProducts = () => {
+  const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
+
+
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState("");
   const navigate = useNavigate();
 
+  // useEffect(() => {
+
+  //   const fetchProducts = async () => {
+  //     try {
+  //       const supabaseAny = supabase as any;
+  //       const { data, error } = await supabaseAny
+  //         .from("products")
+  //         .select("*")
+  //         .order("created_at", { ascending: false });
+
+  //       if (error) throw error;
+  //       setProducts(data || []);
+  //     } catch (error) {
+  //       console.error("Error fetching products:", error);
+  //       toast.error("Failed to load products");
+  //     } finally {
+  //       setLoading(false);
+  //     }
+  //   };
+  //   fetchProducts();
+  // }, []);
+
+  const fetchProducts = async () => {
+    try {
+      setLoading(true);
+      const supabaseAny = supabase as any;
+      const { data, error } = await supabaseAny
+        .from("products")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+      setProducts(data || []);
+    } catch (error) {
+      console.error("Error fetching products:", error);
+      toast.error("Failed to load products");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const supabaseAny = supabase as any;
-        const { data, error } = await supabaseAny
-          .from("products")
-          .select("*")
-          .order("created_at", { ascending: false });
-
-        if (error) throw error;
-        setProducts(data || []);
-      } catch (error) {
-        console.error("Error fetching products:", error);
-        toast.error("Failed to load products");
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchProducts();
   }, []);
+
 
   const handleDelete = async (id: string) => {
     if (!window.confirm("Are you sure you want to delete this product?")) return;
@@ -104,8 +134,8 @@ const AdminProducts = () => {
             <h1 className="text-2xl font-bold text-olive mb-2">Manage Products</h1>
             <p className="text-olive-light">Create, edit and delete products for your website.</p>
           </div>
-          <Button 
-            onClick={() => navigate("/admin/products/new")} 
+          <Button
+            onClick={() => navigate("/admin/products/new")}
             className="bg-olive hover:bg-olive-dark text-dark whitespace-nowrap"
           >
             <Plus size={18} className="mr-2" /> New Product
@@ -180,7 +210,7 @@ const AdminProducts = () => {
                         </TableCell>
                         <TableCell className="text-right">
                           <div className="flex items-center justify-end gap-2">
-                            <Button
+                            {/* <Button
                               variant="ghost"
                               size="icon"
                               onClick={() => navigate(`/admin/products/edit/${product.id}`)}
@@ -188,13 +218,24 @@ const AdminProducts = () => {
                             >
                               <Edit size={16} />
                               <span className="sr-only">Edit</span>
+                            </Button> */}
+
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              onClick={() => setSelectedProductId(product.id)}
+                              className="h-8 w-8 text-olive-light hover:text-olive"
+                            >
+                              <Edit size={16} />
+                              <span className="sr-only">Edit</span>
                             </Button>
+
+
                             <Button
                               variant="ghost"
                               size="icon"
                               onClick={() => handleDelete(product.id)}
-                              className="h-8 w-8 text-red-500 hover:text-red-400"
-                            >
+                              className="h-8 w-8 text-red-500 hover:text-red-400">
                               <Trash2 size={16} />
                               <span className="sr-only">Delete</span>
                             </Button>
@@ -209,6 +250,24 @@ const AdminProducts = () => {
           </CardContent>
         </Card>
       </div>
+
+      {selectedProductId && (
+        <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50">
+          <div className=" rounded-lg shadow-lg p-6 w-full max-w-md relative" style={{ backgroundColor: 'hsl(0, 0%, 9%);' }}>
+            <button
+              className="absolute top-2 right-2 text-black bg-gray-800"
+              onClick={() => setSelectedProductId(null)}
+            >
+              ✕
+            </button>
+            <EditProductForm
+              productId={selectedProductId}
+              onClose={() => setSelectedProductId(null)}
+              refreshProducts={fetchProducts}
+            />
+          </div>
+        </div>
+      )}
     </>
   );
 };

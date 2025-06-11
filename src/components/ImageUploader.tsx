@@ -38,15 +38,17 @@ const ImageUploader = ({
           const filePath = `${folder}/${fileName}`;
 
           const { error: uploadError } = await supabase.storage
-            .from("uploads")
+            .from("images-napps")
+            
             .upload(filePath, file);
 
           if (uploadError) throw uploadError;
 
-          const { data } = supabase.storage.from("uploads").getPublicUrl(filePath);
+          const { data } = supabase.storage.from("images-napps").getPublicUrl(filePath);
           return data.publicUrl;
         });
 
+ 
         const newUrls = await Promise.all(uploadPromises);
         const updatedImages = [...images, ...newUrls];
         setImages(updatedImages);
