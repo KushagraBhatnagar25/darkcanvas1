@@ -70,7 +70,7 @@ const ProductSection = () => {
         setError(null);
 
         const { data, error } = await supabase
-          .from("products")
+          .from("products")//
           .select("*")
           .order("created_at", { ascending: false })
           .limit(4);

@@ -151,7 +151,7 @@ export default function Products() {
     const fetchProducts = async () => {
       try {
         const { data, error } = await supabase
-          .from("products")
+          .from("products") //
           .select("*")
           .order("created_at", { ascending: false });
 
@@ -290,7 +290,7 @@ export default function Products() {
                   Built with security in mind to protect your data and business.
                 </p>
               </div>
-              <div className="glass-card border-olive/10 p-6 hover:border-olive/30 transition-all    ">
+              <div className="glass-card border-olive/10 p-6 hover:border-olive/30 transition-all ">
                 <Users className="w-6 h-6 text-olive mb-2 " />
                 <h3 className="font-semibold text-white mb-2">Support</h3>
                 <p className="text-olive-light">

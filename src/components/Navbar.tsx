@@ -1,18 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 import { Menu, X, User } from "lucide-react";
-
+import { Link } from "react-router-dom";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
- 
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
   };
-
- 
-
 
   return (
     <nav className="py-4 px-6 md:px-12 w-full fixed top-0 z-50 bg-dark-100/80 backdrop-blur-md border-b border-olive/10">
@@ -28,9 +24,11 @@ const Navbar = () => {
             <a href="/admin" className="text-olive hover:text-olive-light transition-colors">
               <User size={20} />
             </a>
+            <Link to="/contact">  
             <Button className="bg-olive hover:bg-olive-dark text-dark font-medium">
               Contact Us
             </Button>
+          </Link>
           </div>
         </div>
 
@@ -48,9 +46,13 @@ const Navbar = () => {
             <a href="/admin" className="flex items-center text-olive hover:text-olive-light transition-colors py-2 border-b border-olive/10">
               <User size={20} className="mr-2" /> Admin
             </a>
+            <Link to='/contact'></Link>
             <Button className="bg-olive hover:bg-olive-dark text-dark font-medium w-full" >
               Contact Us
             </Button>
+         
+
+
           </div>
         </div>
       )}

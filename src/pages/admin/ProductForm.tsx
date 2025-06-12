@@ -34,26 +34,58 @@ const ProductForm = () => {
     },
   });
 
-  const onSubmit = async (values: ProductFormValues) => {
-    setIsSubmitting(true);
-    try {
-      const { error } = await supabase.from("products").insert([
-        {
-          ...values,
-          image_urls: images,
-        },
-      ]);
+const generateSlug = (name: string) =>
+  name
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)+/g, "");
 
-      if (error) throw error;
+    
+  // const onSubmit = async (values: ProductFormValues) => {
+  //   setIsSubmitting(true);
+  //   try {
+  //     const { error } = await supabase.from("products").insert([
+  //       {
+  //         ...values,
+  //         image_url: images,
+  //       },
+  //     ]);
 
-      toast.success("Product created successfully!");
-      navigate("/admin/products");
-    } catch (error: any) {
-      toast.error(`Error creating product: ${error.message}`);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  //     if (error) throw error;
+
+  //     toast.success("Product created successfully!");
+  //     navigate("/admin/products");
+  //   } catch (error: any) {
+  //     toast.error(`Error creating product: ${error.message}`);
+  //   } finally {
+  //     setIsSubmitting(false);
+  //   }
+  // };
+
+  
+const onSubmit = async (values: ProductFormValues) => {
+  setIsSubmitting(true);
+  try {
+    const slug = generateSlug(values.name);
+    const { error } = await supabase.from("products").insert([
+      {
+        ...values,
+        slug, // 👈 add this
+        image_url: images,
+      },
+    ]);
+
+    if (error) throw error;
+
+    toast.success("Product created successfully!");
+    navigate("/admin/products");
+  } catch (error: any) {
+    toast.error(`Error creating product: ${error.message}`);
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
   return (
     <>
